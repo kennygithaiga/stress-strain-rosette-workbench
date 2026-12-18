@@ -1,9 +1,9 @@
 # 2D Stress & Strain Rosette Workbench
 
-An interactive, browser-based tool for **two-dimensional stress analysis** (Mohr's circle, stress transformation) and **strain rosette analysis** (rectangular and delta rosettes). Built as the practical assignment for **EMT 5203 Experimental Stress Analysis**, BSc Mechatronic Engineering, Dedan Kimathi University of Technology (2026/2027).
+An interactive, browser-based tool for **two-dimensional stress analysis** (Mohr's circle, stress transformation) and **strain rosette analysis** (rectangular and delta rosettes). For Experimental Stress Analysis.
 
-**🔗 Live application:** `https://<your-username>.github.io/<repository-name>/`
-**📦 Source code:** `https://github.com/<your-username>/<repository-name>`
+**🔗 Live application:** `https://<kennygithaiga>.github.io/<repository-name>/`
+**📦 Source code:** `https://github.com/<kennygithaiga>/<stress-strain-rosette-workbench>`
 
 > Single-file application (HTML + CSS + JavaScript). No build step, no dependencies, no server and no data collection.
 
@@ -18,10 +18,8 @@ An interactive, browser-based tool for **two-dimensional stress analysis** (Mohr
 6. [Validation](#6-validation)
 7. [Using the application](#7-using-the-application)
 8. [Project structure](#8-project-structure)
-9. [Deployment on GitHub Pages](#9-deployment-on-github-pages)
-10. [Use of AI assistance](#10-use-of-ai-assistance)
-11. [References](#11-references)
-12. [Author and licence](#12-author-and-licence)
+9. [References](#11-references)
+10. [Author and licence](#12-author-and-licence)
 
 ---
 
@@ -51,7 +49,7 @@ An interactive, browser-based tool for **two-dimensional stress analysis** (Mohr
 **Locally:** download or clone the repository and open `index.html` in any modern browser.
 
 ```bash
-git clone https://github.com/<your-username>/<repository-name>.git
+git clone https://github.com/<kennygithaiga>/<stress-strain-rosette-workbench>.git
 cd <repository-name>
 # then open index.html in your browser (double-click it)
 ```
@@ -234,29 +232,11 @@ The gauge readings were generated forward from εx = 600, εy = 200, γxy = −4
 .
 ├── index.html      # complete application (markup, styles, calculation and drawing code)
 ├── README.md       # this document
-└── docs/           # (optional) screenshots used in the README
+
 ```
 
 Main functions in `index.html`: `stress()` (transformation and principal values), `rosette()` (gauge reduction to εx, εy, γxy and principal strains), `rStress()` (plane-stress constitutive law), `mohr()` / `element()` / `gauges()` (SVG drawing) and `validate()` (hand-calculation checks).
 
----
-
-## 9. Deployment on GitHub Pages
-
-1. Push the files to the `main` branch of a **public** repository.
-2. Go to **Settings → Pages**.
-3. Under **Build and deployment**, set **Source = Deploy from a branch**, **Branch = `main`**, **Folder = `/ (root)`**, then **Save**.
-4. After 1–2 minutes the site is live at `https://<your-username>.github.io/<repository-name>/`.
-
-No personal data, API keys or credentials are stored in this repository.
-
----
-
-## 10. Use of AI assistance
-
-This project was developed with the assistance of an AI tool (Claude, by Anthropic), as permitted by the assignment brief. The author reviewed the implementation, verified every equation against the course material, checked the results against independent hand calculations (Section 6), and is able to explain and defend the code. AI assistance included drafting the code and interface; verification caught and corrected a unit-conversion error (strain in µε versus E in MPa) and an arithmetic error in a hand value, which is why the validation tab is part of the application.
-
----
 
 ## 11. References
 
@@ -270,6 +250,4 @@ This project was developed with the assistance of an AI tool (Claude, by Anthrop
 
 ## 12. Author and licence
 
-**Author:** `<Your name>`, `<Registration number>`
-**Course:** EMT 5203 Experimental Stress Analysis, BSc Mechatronic Engineering, DeKUT, 2026/2027
-**Licence:** MIT (add a `LICENSE` file if you want to publish under it) or "All rights reserved for assessment purposes", as you prefer.
+**Author:** `<Kennedy Githaiga>`.

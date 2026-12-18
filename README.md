@@ -2,8 +2,8 @@
 
 An interactive, browser-based tool for **two-dimensional stress analysis** (Mohr's circle, stress transformation) and **strain rosette analysis** (rectangular and delta rosettes). For Experimental Stress Analysis.
 
-**🔗 Live application:** `https://<kennygithaiga>.github.io/<stress-strain-rosette-workbench>/`
-**📦 Source code:** `https://github.com/<kennygithaiga>/<stress-strain-rosette-workbench>`
+**🔗 Live application:** `https://kennygithaiga.github.io/stress-strain-rosette-workbench/`
+**📦 Source code:** `https://github.com/kennygithaiga/stress-strain-rosette-workbench`
 
 ## Table of contents
 1. [Features](#1-features)

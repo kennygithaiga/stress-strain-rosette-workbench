@@ -5,8 +5,6 @@ An interactive, browser-based tool for **two-dimensional stress analysis** (Mohr
 **🔗 Live application:** `https://<kennygithaiga>.github.io/<stress-strain-rosette-workbench>/`
 **📦 Source code:** `https://github.com/<kennygithaiga>/<stress-strain-rosette-workbench>`
 
----
-
 ## Table of contents
 1. [Features](#1-features)
 2. [Quick start](#2-quick-start)

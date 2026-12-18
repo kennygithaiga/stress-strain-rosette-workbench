@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2D Stress & Strain Rosette Analyser</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5efe0;--ink:#111;--y:#ffcc00;--b:#0044ff;--r:#e63329;--g:#119a54;--mut:#555}
+*{box-sizing:border-box}
+body{margin:0;padding:20px;font:15px 'Space Grotesk',system-ui,sans-serif;color:var(--ink);background:radial-gradient(rgba(0,0,0,.13) 1px,transparent 1.2px) 0 0/18px 18px,var(--bg)}
+.wrap{max-width:1180px;margin:auto}
+.hero{border-bottom:4px solid var(--ink);padding:6px 0 16px}.hero .k{font:700 .72rem 'Space Mono',monospace;letter-spacing:.14em;background:var(--ink);color:var(--y);padding:3px 9px;display:inline-block;margin-right:6px}
+.hero h1{font-size:clamp(1.8rem,5vw,3.2rem);line-height:1.02;margin:14px 0 8px;letter-spacing:-.03em;text-transform:uppercase}.hero mark{background:var(--y);padding:0 8px;box-shadow:5px 5px 0 var(--ink)}.hero p{margin:0;color:var(--mut);max-width:60ch}
+nav{display:flex;gap:14px;margin:18px 0 6px;flex-wrap:wrap}
+nav button{padding:11px 18px;border:3px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;font:700 .85rem 'Space Grotesk';text-transform:uppercase;letter-spacing:.06em;box-shadow:5px 5px 0 var(--ink);transition:.08s}
+nav button:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--ink)}nav button.on{background:var(--y)}
+h2{font-size:.78rem;text-transform:uppercase;letter-spacing:.14em;margin:0 0 12px;padding-bottom:8px;border-bottom:3px solid var(--ink)}h2 .sm{font:400 .75rem 'Space Mono';letter-spacing:0;margin-left:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px;margin-top:16px}
+.card{background:#fff;border:3px solid var(--ink);box-shadow:7px 7px 0 var(--ink);padding:16px;position:relative;margin-top:0}.card:nth-child(3n+1){border-top:12px solid var(--r)}
+label{display:block;margin:10px 0;font:700 .72rem 'Space Grotesk';text-transform:uppercase;letter-spacing:.08em}
+input,select{width:100%;margin-top:4px;padding:8px 10px;border:2px solid var(--ink);background:#fff;color:var(--ink);font:700 1rem 'Space Mono',monospace;border-radius:0}
+input:focus,select:focus{outline:none;background:#fff8cc;box-shadow:3px 3px 0 var(--ink)}input[type=range]{padding:0;border:0;accent-color:var(--b);height:26px}
+.pre{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}.pre button{padding:6px 11px;border:2px solid var(--ink);background:#fff;font:700 .72rem 'Space Grotesk';text-transform:uppercase;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}.pre button:hover{background:var(--b);color:#fff}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:4px 0 12px}
+.tile{padding:10px 12px;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);background:#fff}.tile:nth-child(1){background:var(--y)}.tile:nth-child(3){background:var(--b);color:#fff}.tile:nth-child(4){background:#ffd9d6}
+.tile small{display:block;font:700 .68rem 'Space Grotesk';text-transform:uppercase;letter-spacing:.1em}.tile b{font:700 1.5rem 'Space Mono',monospace;word-break:break-all}.tile i{font:400 .72rem 'Space Mono';margin-left:4px;font-style:normal}
+table{border-collapse:collapse;width:100%;font-size:.84rem}td,th{border-bottom:1px solid #0003;padding:5px 6px;text-align:left}td b{font:700 .85rem 'Space Mono',monospace}
+svg{width:100%;height:auto;background:#fffdf5;border:2px solid var(--ink)}svg text{fill:var(--ink);font:700 11px 'Space Mono',monospace}
+.sm{color:var(--mut);font-size:.78rem;margin-top:8px}.ok{color:var(--g);font-weight:700}.bad{color:var(--r);font-weight:700}.err{color:var(--r);font-weight:700}.tab{display:none}.tab.on{display:block}
+footer{margin:28px 0 8px;text-align:center;font:400 .72rem 'Space Mono';color:var(--mut)}
+#vout .card{margin-top:22px}#v>.card{margin-top:16px}
+.vb{display:flex;align-items:center;gap:14px;padding:12px 14px;border:3px solid var(--ink);margin-bottom:10px}.vb.ok2{background:#b9f6ca}.vb.bad2{background:#ffd9d6}.vb b{font:700 1.8rem 'Space Mono'}.vbar{flex:1;height:14px;border:2px solid var(--ink);background:#fff}.vbar i{display:block;height:100%;background:var(--g)}
+.vh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}.vh .tg{font:700 .68rem 'Space Mono';padding:3px 8px;margin-right:8px;background:var(--b);color:#fff}.vh .tg.rr{background:var(--y);color:var(--ink)}
+.vh button{padding:6px 12px;border:2px solid var(--ink);background:#fff;font:700 .75rem 'Space Grotesk';text-transform:uppercase;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}.vh button:hover{background:var(--y)}
+.chips span{display:inline-block;margin:0 6px 6px 0;padding:3px 9px;border:2px solid var(--ink);font:700 .76rem 'Space Mono'}
+details{margin:6px 0 10px;border:2px solid var(--ink);padding:6px 10px;background:#fffdf5}summary{cursor:pointer;font-weight:700;font-size:.8rem;text-transform:uppercase}details ol{margin:8px 0 4px 18px;padding:0;font:.78rem/1.8 'Space Mono',monospace}
+.vt th{font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;border-bottom:3px solid var(--ink)}.vt td:nth-child(n+3),.vt th:nth-child(n+3){text-align:right;font-family:'Space Mono',monospace}.vt td:last-child,.vt th:last-child{text-align:center}
+.pass{padding:2px 8px;background:var(--g);color:#fff;font-weight:700;font-size:.7rem}.fail{padding:2px 8px;background:var(--r);color:#fff;font-weight:700;font-size:.7rem}
+</style></head><body><div class="wrap">
+<div class="hero"><span class="k">EMT 5203</span><span class="k" style="background:var(--b);color:#fff">PLANE STRESS</span><h1>2D Stress &amp; Strain <mark>Rosette</mark> Workbench</h1><p>Mohr’s circles, rotating elements and strain-gauge rosettes. Type, drag, or load a benchmark.</p></div>
+<nav><button class="on" data-t="s">2D Stress</button><button data-t="r">Strain Rosette</button><button data-t="v">Validation</button></nav>
+
+<div id="s" class="tab on">
+ <div class="grid">
+  <div class="card"><h2>Inputs (MPa, degrees)</h2><div class="pre"><button onclick="ps(80,20,30,30)">Example 1</button><button onclick="ps(-50,30,-40,45)">Example 2</button><button onclick="ps(100,0,0,0)">Uniaxial</button><button onclick="ps(0,0,50,45)">Pure shear</button></div>
+   <label>σx (MPa)<input id="sx" type="number" value="80" step="any"></label>
+   <label>σy (MPa)<input id="sy" type="number" value="20" step="any"></label>
+   <label>τxy (MPa)<input id="txy" type="number" value="30" step="any"></label>
+   <label>Plane angle θ (° CCW from x-axis): <b id="thv">30</b>°<input id="th" type="range" min="-180" max="180" step="0.5" value="30"></label>
+   <label>θ numeric<input id="thn" type="number" value="30" step="any"></label>
+   </div><div class="card"><h2>Results</h2><div id="sout"></div></div>
+  <div class="card"><h2>Mohr's circle</h2><svg id="mc" viewBox="0 0 440 340"></svg>
+   <div class="sm">τ axis points <b>down</b> (positive τ clockwise, Beer–Johnston). Rotating the element by θ CCW rotates the radius by 2θ CCW.</div></div>
+  <div class="card"><h2>Rotated stress element</h2><svg id="el" viewBox="0 0 340 340"></svg>
+   <div class="sm">Dashed = x–y axes; solid = x′–y′ axes at θ. Tension arrows point outward. Shear: +τ on a +face acts in the +axis direction of the neighbouring axis (τxy&gt;0: +y on +x face).</div></div>
+ </div></div>
+
+<div id="r" class="tab"><div class="grid">
+  <div class="card"><h2>Strain rosette inputs <span class="sm">µε (10⁻⁶)</span></h2>
+   <div class="pre"><button onclick="pr('rect',800,400,-200)">Rect example</button><button onclick="pr('delta',600,126.795,473.205)">Delta example</button><button onclick="pr('rect',500,250,0)">Uniaxial</button></div>
+   <label>Rosette type<select id="rt"><option value="rect">Rectangular (0°, 45°, 90°)</option><option value="delta">Delta (0°, 60°, 120°)</option></select></label>
+   <label>Gauge A · ε<sub>A</sub> at <span id="aa">0°</span><input id="ea" type="number" value="800" step="any"><input type="range" data-for="ea" min="-2000" max="2000" step="5"></label>
+   <label>Gauge B · ε<sub>B</sub> at <span id="ab">45°</span><input id="eb" type="number" value="400" step="any"><input type="range" data-for="eb" min="-2000" max="2000" step="5"></label>
+   <label>Gauge C · ε<sub>C</sub> at <span id="ac">90°</span><input id="ec" type="number" value="-200" step="any"><input type="range" data-for="ec" min="-2000" max="2000" step="5"></label>
+   <label>Young's modulus E (GPa)<input id="E" type="number" value="200" step="any"></label>
+   <label>Poisson's ratio ν<input id="nu" type="number" value="0.3" step="any"></label></div>
+  <div class="card"><h2>Gauge layout</h2><svg id="gg" viewBox="0 0 340 340"></svg><div class="sm">Foil gauges drawn at their angles (CCW from x). The yellow arrow is the principal strain direction ε₁.</div></div>
+  <div class="card"><h2>Results</h2><div id="rout"></div></div>
+  <div class="card"><h2>Mohr's circle of strain</h2><svg id="mr" viewBox="0 0 440 340"></svg><div class="sm">γ/2 axis points down (same convention as stress). µε = 10⁻⁶; γ = engineering shear strain.</div></div>
+  <div class="card"><h2>Principal stress element</h2><svg id="pe" viewBox="0 0 340 340"></svg><div class="sm">Element rotated θp from x. Arrows are σ₁ and σ₂ (τ = 0 on these faces).</div></div>
+ </div></div>
+
+<div id="v" class="tab"><div class="card"><h2>Validation against hand calculations</h2><div id="vsum"></div><div class="sm">Expected values were worked out by hand from the equations in the README. Open “Hand calculation” on any case to see the steps, or load the case into the app to check the plots.</div></div><div id="vout"></div></div>
+
+<script>
+const D=Math.PI/180,$=id=>document.getElementById(id),f=(x,n=3)=>(Math.abs(x)<5e-10?0:x).toFixed(n);
+// ---- core maths ----
+function stress(sx,sy,t,th){const a=(sx+sy)/2,d=(sx-sy)/2,R=Math.hypot(d,t);
+ const tp=0.5*Math.atan2(t,d)/D; // angle x -> sigma1 (CCW), = 0.5 atan2(2τ, σx-σy)
+ const w=2*th*D;return{a,d,R,s1:a+R,s2:a-R,tp,ts:tp+45,tmax:R,
+  sn:a+d*Math.cos(w)+t*Math.sin(w),tn:-d*Math.sin(w)+t*Math.cos(w)}}
+function rosette(type,ea,eb,ec){let ex,ey,g;
+ if(type==='rect'){ex=ea;ey=ec;g=2*eb-ea-ec}
+ else{ex=ea;ey=(2*(eb+ec)-ea)/3;g=2*(eb-ec)/Math.sqrt(3)}
+ const a=(ex+ey)/2,d=(ex-ey)/2,R=Math.hypot(d,g/2);
+ return{ex,ey,g,a,d,R,e1:a+R,e2:a-R,tp:0.5*Math.atan2(g,ex-ey)/D}}
+function rStress(r,E,nu){const k=E*1e-6/(1-nu*nu),G=E*1e-6/(2*(1+nu)); // E in MPa, strains in µε → ×1e-6
+ 
+ return{s1:k*(r.e1+nu*r.e2),s2:k*(r.e2+nu*r.e1),sx:k*(r.ex+nu*r.ey),sy:k*(r.ey+nu*r.ex),txy:G*r.g}}
+// ---- drawing ----
+const NS='http://www.w3.org/2000/svg';
+function S(tag,at,txt){const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);if(txt!==undefined)e.textContent=txt;return e}
+function defs(svg){svg.innerHTML='';const d=S('defs',{});for(const[n,c]of[['ar','#e63329'],['ab','#0044ff'],['ag','#119a54']]){const m=S('marker',{id:n,viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:7,markerHeight:7,orient:'auto-start-reverse'});m.appendChild(S('path',{d:'M0 0L10 5L0 10z',fill:c}));d.appendChild(m)}svg.appendChild(d)}
+function mohr(svg,a,d,t,th,u,tl,names){ // center a, x-point (a+d, t)
+ defs(svg);const R=Math.hypot(d,t),W=440,H=340,m=55;
+ const ext=Math.max(R,1e-9)*1.25,sc=Math.min((W-2*m)/(2*ext),(H-2*m)/(2*ext)),cx=W/2-a*sc,cy=H/2;
+ const X=v=>cx+v*sc,Y=v=>cy+v*sc;
+ svg.appendChild(S('line',{x1:10,y1:cy,x2:W-10,y2:cy,stroke:'#888'}));
+ svg.appendChild(S('line',{x1:X(0),y1:10,x2:X(0),y2:H-10,stroke:'#888'}));
+ svg.appendChild(S('text',{x:W-12,y:cy-6,'text-anchor':'end'},names[0]+' ('+u+')'));
+ svg.appendChild(S('text',{x:X(0)+6,y:18},tl+' ('+u+') ↓ +'));
+ svg.appendChild(S('circle',{cx:X(a),cy:Y(0),r:R*sc,fill:'rgba(255,204,0,.28)',stroke:'#0044ff','stroke-width':2.5}));
+ const pt=(s,tt,lab,col,dx=6,dy=-6)=>{svg.appendChild(S('circle',{cx:X(s),cy:Y(tt),r:4,fill:col}));svg.appendChild(S('text',{x:X(s)+dx,y:Y(tt)+dy},lab))};
+ svg.appendChild(S('line',{x1:X(a+d),y1:Y(t),x2:X(a-d),y2:Y(-t),stroke:'#888','stroke-dasharray':'4'}));
+ const w=2*th*D,pn=a+d*Math.cos(w)+t*Math.sin(w),pt_=-d*Math.sin(w)+t*Math.cos(w);
+ svg.appendChild(S('line',{x1:X(a),y1:Y(0),x2:X(pn),y2:Y(pt_),stroke:'#e63329','stroke-width':2}));
+ svg.appendChild(S('line',{x1:X(a),y1:Y(0),x2:X(a-(pn-a)),y2:Y(-pt_),stroke:'#e63329','stroke-dasharray':'3'}));
+ {const a0=Math.atan2(t,d),ww=((2*th+180)%360+360)%360-180,a1=a0-ww*D,rr=30;svg.appendChild(S('path',{d:`M${X(a)+rr*Math.cos(a0)} ${Y(0)+rr*Math.sin(a0)} A${rr} ${rr} 0 0 ${ww>0?0:1} ${X(a)+rr*Math.cos(a1)} ${Y(0)+rr*Math.sin(a1)}`,fill:'none',stroke:'#d97706','stroke-width':2}));svg.appendChild(S('text',{x:X(a)+rr+6,y:Y(0)+16,style:'fill:#d97706'},'2θ'))}
+ pt(a,0,'C='+f(a,1),'#888',-4,16);
+ pt(a+R,0,names[1]+'='+f(a+R,1),'#119a54',4,-8);pt(a-R,0,names[2]+'='+f(a-R,1),'#119a54',-4,-8);
+ pt(a+d,t,'X','#0044ff');pt(a-d,-t,'Y','#0044ff');
+ pt(a,R,'max='+f(R,1),'#888',6,12);pt(a,-R,'','#888');
+ pt(pn,pt_,"θ pt",'#e63329',6,14);
+ svg.appendChild(S('text',{x:12,y:H-10},'2θ = '+f(2*th,1)+'° (CCW from CX)'))}
+function arrow(g,x1,y1,x2,y2,c){g.appendChild(S('line',{x1,y1,x2,y2,stroke:'#'+c[1],'stroke-width':2.5,'marker-end':'url(#'+c[0]+')'}))}
+function element(svg,r,th){defs(svg);const h=55,L=45,s=Math.max(Math.abs(r.sn),Math.abs(r.tn),Math.abs(r.sn2),1e-9);
+ svg.appendChild(S('rect',{x:170-h,y:170-h,width:2*h,height:2*h,fill:'none',stroke:'#888','stroke-dasharray':'5'}));
+ svg.appendChild(S('text',{x:300,y:176},'x'));svg.appendChild(S('text',{x:165,y:28},'y'));
+ svg.appendChild(S('line',{x1:170,y1:170,x2:295,y2:170,stroke:'#888','stroke-dasharray':'2'}));
+ svg.appendChild(S('line',{x1:170,y1:170,x2:170,y2:35,stroke:'#888','stroke-dasharray':'2'}));
+ const g=S('g',{transform:`translate(170 170) rotate(${-th})`});svg.appendChild(g);
+ g.appendChild(S('rect',{x:-h,y:-h,width:2*h,height:2*h,fill:'#ffcc00',stroke:'#111','stroke-width':2}));
+ const sg=v=>Math.sign(v)||0,Ln=v=>Math.max(14,L*Math.abs(v)/s);
+ // normal: +x' faces
+ let l=Ln(r.sn),k=sg(r.sn);if(k){arrow(g,h,0,h+k*l,0,['ab','0044ff']);arrow(g,-h,0,-h-k*l,0,['ab','0044ff'])}
+ l=Ln(r.sn2);k=sg(r.sn2);if(k){arrow(g,0,-h,0,-h-k*l,['ab','0044ff']);arrow(g,0,h,0,h+k*l,['ab','0044ff'])}
+ // shear: +τ: +x' face acts +y' (up, SVG -y); -x' face -y'; +y' face acts -x'; -y' face +x'
+ const q=sg(r.tn),ls=Ln(r.tn)*0.8;
+ if(q){arrow(g,h+10,ls/2*q,h+10,-ls/2*q,['ar','e63329']);arrow(g,-h-10,-ls/2*q,-h-10,ls/2*q,['ar','e63329']);
+  arrow(g,ls/2*q,-h-10,-ls/2*q,-h-10,['ar','e63329']);arrow(g,-ls/2*q,h+10,ls/2*q,h+10,['ar','e63329'])}
+ g.appendChild(S('text',{x:h+8,y:-h+0},"x′"));g.appendChild(S('text',{x:6,y:-h-8},"y′"));
+ svg.appendChild(S('text',{x:8,y:320},`θ=${f(th,1)}°  σx′=${f(r.sn,2)}  σy′=${f(r.sn2,2)}  τx′y′=${f(r.tn,2)} MPa`));
+ svg.appendChild(S('text',{x:8,y:304},'blue = normal, red = shear (arrows show actual direction)'))}
+// ---- UI ----
+function tiles(t){return '<div class=tiles>'+t.map(x=>`<div class=tile><small>${x[0]}</small><b>${x[1]}</b><i>${x[2]}</i></div>`).join('')+'</div>'}
+function ps(a,b,c,d){$('sx').value=a;$('sy').value=b;$('txy').value=c;sync(d)}
+function pr(t,a,b,c){$('rt').value=t;$('ea').value=a;$('eb').value=b;$('ec').value=c;runR()}
+function gauges(svg,type,tp){defs(svg);const ang=type==='rect'?[0,45,90]:[0,60,120],col=['#e63329','#0044ff','#119a54'],cx=130,cy=185;
+ svg.appendChild(S('line',{x1:10,y1:cy,x2:330,y2:cy,stroke:'#888','stroke-dasharray':'5'}));svg.appendChild(S('text',{x:312,y:cy+16},'x'));
+ ang.forEach((a,i)=>{const g=S('g',{transform:`translate(${cx} ${cy}) rotate(${-a})`});
+  g.appendChild(S('line',{x1:0,y1:0,x2:135,y2:0,stroke:col[i],'stroke-width':2,'stroke-dasharray':'4 3'}));
+  g.appendChild(S('rect',{x:62,y:-12,width:54,height:24,fill:'#fff',stroke:'#111','stroke-width':3}));
+  for(let k=0;k<4;k++)g.appendChild(S('line',{x1:67,y1:-7+k*4.7,x2:111,y2:-7+k*4.7,stroke:col[i],'stroke-width':2.2}));
+  svg.appendChild(g);const c=Math.cos(a*D),x=cx+152*c,y=cy-152*Math.sin(a*D);
+  svg.appendChild(S('text',{x,y:y+4,'text-anchor':c>.2?'start':c<-.2?'end':'middle',style:'fill:'+col[i]},'ABC'[i]+' ('+a+'°)'))});
+ const px=cx+120*Math.cos(tp*D),py=cy-120*Math.sin(tp*D);
+ svg.appendChild(S('line',{x1:cx,y1:cy,x2:px,y2:py,stroke:'#111','stroke-width':8}));svg.appendChild(S('line',{x1:cx,y1:cy,x2:px,y2:py,stroke:'#ffcc00','stroke-width':4}));
+ svg.appendChild(S('text',{x:px+6,y:py-6},'ε₁'));svg.appendChild(S('circle',{cx,cy,r:9,fill:'#ffcc00',stroke:'#111','stroke-width':3}));
+ svg.appendChild(S('text',{x:8,y:328},'θp = '+f(tp,2)+'° (ε₁ direction, CCW from x)'))}
+function rowsT(rows){return '<table>'+rows.map(r=>'<tr><td>'+r[0]+'</td><td><b>'+r[1]+'</b></td></tr>').join('')+'</table>'}
+function runS(){const sx=+$('sx').value,sy=+$('sy').value,t=+$('txy').value,th=+$('thn').value;
+ if([sx,sy,t,th].some(isNaN)){$('sout').innerHTML='<span class=err>Enter valid numbers</span>';return}
+ const r=stress(sx,sy,t,th);r.sn2=2*r.a-r.sn;
+ $('sout').innerHTML=tiles([['σ₁',f(r.s1,2),'MPa'],['σ₂',f(r.s2,2),'MPa'],['τmax',f(r.tmax,2),'MPa'],['θp',f(r.tp,2),'°']])+rowsT([['σ₁ (max principal)',f(r.s1)+' MPa'],['σ₂ (min principal)',f(r.s2)+' MPa'],
+ ['θp1 (x→σ₁, CCW +)',f(r.tp)+'°'],['θp2 (x→σ₂)',f(r.tp+90)+'°'],['τmax in-plane',f(r.tmax)+' MPa'],
+ ['θs (planes of τmax)',f(r.ts)+'°'],['σavg',f(r.a)+' MPa'],['σx′ on plane θ',f(r.sn)+' MPa'],['τx′y′ on plane θ',f(r.tn)+' MPa'],['σy′ (θ+90°)',f(r.sn2)+' MPa']]);
+ mohr($('mc'),r.a,r.d,t,th,'MPa','τ',['σ','σ₁','σ₂']);element($('el'),r,th)}
+function runR(){const ty=$('rt').value,rect=ty==='rect',ang=rect?[0,45,90]:[0,60,120];
+ ['aa','ab','ac'].forEach((k,i)=>$(k).textContent=ang[i]+'°');document.querySelectorAll('input[data-for]').forEach(s=>s.value=$(s.dataset.for).value);
+ const ea=+$('ea').value,eb=+$('eb').value,ec=+$('ec').value,E=+$('E').value*1000,nu=+$('nu').value;
+ if([ea,eb,ec,E,nu].some(isNaN)||nu<=-1||nu>=1){$('rout').innerHTML='<span class=err>Enter valid numbers (−1&lt;ν&lt;1)</span>';return}
+ const r=rosette(ty,ea,eb,ec),s=rStress(r,E,nu);
+ $('rout').innerHTML=tiles([['ε₁',f(r.e1,1),'µε'],['ε₂',f(r.e2,1),'µε'],['σ₁',f(s.s1,2),'MPa'],['σ₂',f(s.s2,2),'MPa']])+rowsT([['εx',f(r.ex,2)+' µε'],['εy',f(r.ey,2)+' µε'],['γxy (engineering)',f(r.g,2)+' µrad'],['ε₁',f(r.e1,2)+' µε'],['ε₂',f(r.e2,2)+' µε'],
+ ['θp (x→ε₁, CCW +)',f(r.tp,2)+'°'],['γmax = ε₁−ε₂',f(r.e1-r.e2,2)+' µrad'],['σ₁',f(s.s1,2)+' MPa'],['σ₂',f(s.s2,2)+' MPa'],['σx / σy / τxy',f(s.sx,1)+' / '+f(s.sy,1)+' / '+f(s.txy,1)+' MPa']])
+ +'<div class=sm>Plane stress: σ₁=E/(1−ν²)(ε₁+νε₂); τxy=Gγxy, G=E/2(1+ν). ε₃ is out of plane (not needed).</div>';
+ mohr($('mr'),r.a,r.d,r.g/2,0,'µε','γ/2',['ε','ε₁','ε₂']);gauges($('gg'),ty,r.tp);element($('pe'),{sn:s.s1,sn2:s.s2,tn:0},r.tp)}
+function sync(v){$('th').value=v;$('thn').value=v;$('thv').textContent=v;runS()}
+$('th').oninput=e=>sync(e.target.value);$('thn').oninput=e=>sync(e.target.value);
+['sx','sy','txy'].forEach(i=>$(i).oninput=runS);['rt','ea','eb','ec','E','nu'].forEach(i=>$(i).oninput=runR);document.querySelectorAll('input[data-for]').forEach(s=>s.oninput=()=>{$(s.dataset.for).value=s.value;runR()});
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button,.tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');$(b.dataset.t).classList.add('on')});
+// ---- validation (expected values from hand calcs, see README) ----
+function validate(){const C=[];let r,q,s;
+ r=stress(80,20,30,30);
+ C.push({t:'2D Stress · Case 1',k:'stress',inp:['σx = 80 MPa','σy = 20 MPa','τxy = 30 MPa','θ = 30°'],go:()=>{ps(80,20,30,30);tab('s')},
+  steps:['σavg = (80+20)/2 = 50;  d = (80−20)/2 = 30;  R = √(30²+30²) = 42.426','σ₁,₂ = 50 ± 42.426 = 92.426, 7.574;  τmax = R = 42.426','θp = ½·atan(2·30/(80−20)) = ½·45° = 22.5°;  θs = 22.5°+45° = 67.5°','σn = 50 + 30cos60° + 30sin60° = 50+15+25.981 = 90.981','τ = −30sin60° + 30cos60° = −25.981+15 = −10.981;  σy′ = 100−90.981 = 9.019'],
+  rows:[['σ₁','MPa',92.426,r.s1,.005],['σ₂','MPa',7.574,r.s2,.005],['θp','°',22.5,r.tp,.05],['θs','°',67.5,r.ts,.05],['τmax','MPa',42.426,r.tmax,.005],['σx′ (θ=30°)','MPa',90.981,r.sn,.005],['τx′y′ (θ=30°)','MPa',-10.981,r.tn,.005]]});
+ r=stress(-50,30,-40,45);
+ C.push({t:'2D Stress · Case 2 (compression, negative shear)',k:'stress',inp:['σx = −50 MPa','σy = 30 MPa','τxy = −40 MPa','θ = 45°'],go:()=>{ps(-50,30,-40,45);tab('s')},
+  steps:['σavg = (−50+30)/2 = −10;  d = −40;  R = √(40²+40²) = 56.569','σ₁,₂ = −10 ± 56.569 = 46.569, −66.569','θp = ½·atan2(−80, −80) = ½·(−135°) = −67.5°','σn = −10 + (−40)cos90° + (−40)sin90° = −50','τ = −(−40)sin90° + (−40)cos90° = +40'],
+  rows:[['σ₁','MPa',46.569,r.s1,.005],['σ₂','MPa',-66.569,r.s2,.005],['θp','°',-67.5,r.tp,.05],['τmax','MPa',56.569,r.tmax,.005],['σx′ (θ=45°)','MPa',-50,r.sn,.005],['τx′y′ (θ=45°)','MPa',40,r.tn,.005]]});
+ q=rosette('rect',800,400,-200);s=rStress(q,2e5,.3);
+ C.push({t:'Rectangular rosette (0°, 45°, 90°)',k:'rosette',inp:['ε0 = 800 µε','ε45 = 400 µε','ε90 = −200 µε','E = 200 GPa','ν = 0.3'],go:()=>{pr('rect',800,400,-200);tab('r')},
+  steps:['εx = ε0 = 800;  εy = ε90 = −200;  γxy = 2·400 − 800 − (−200) = 200','εavg = 300;  R = √(500² + 100²) = 509.902','ε₁,₂ = 300 ± 509.902 = 809.902, −209.902','θp = ½·atan(200/(800+200)) = ½·11.310° = 5.655°','σ₁ = 200000/(1−0.09)·(809.902 + 0.3·(−209.902)) = 164.16 MPa;  σ₂ = 219780·(−209.902 + 0.3·809.902)·10⁻⁶ = 7.27 MPa'],
+  rows:[['εx','µε',800,q.ex,.01],['εy','µε',-200,q.ey,.01],['γxy','µrad',200,q.g,.01],['ε₁','µε',809.902,q.e1,.01],['ε₂','µε',-209.902,q.e2,.01],['θp','°',5.655,q.tp,.05],['σ₁','MPa',164.16,s.s1,.01],['σ₂','MPa',7.27,s.s2,.01]]});
+ q=rosette('delta',600,126.795,473.205);s=rStress(q,2e5,.3);
+ C.push({t:'Delta rosette (0°, 60°, 120°)',k:'rosette',inp:['ε0 = 600 µε','ε60 = 126.795 µε','ε120 = 473.205 µε','E = 200 GPa','ν = 0.3'],go:()=>{pr('delta',600,126.795,473.205);tab('r')},
+  steps:['Built from εx = 600, εy = 200, γxy = −400 (so the answer is known in advance)','εx = ε0 = 600;  εy = [2(126.795+473.205) − 600]/3 = 200','γxy = 2(126.795 − 473.205)/√3 = −400','εavg = 400;  R = √(200² + 200²) = 282.843;  ε₁,₂ = 682.843, 117.157','θp = ½·atan2(−400, 400) = −22.5°;  σ₁ = 157.80 MPa, σ₂ = 70.77 MPa'],
+  rows:[['εx','µε',600,q.ex,.01],['εy','µε',200,q.ey,.01],['γxy','µrad',-400,q.g,.01],['ε₁','µε',682.843,q.e1,.01],['ε₂','µε',117.157,q.e2,.01],['θp','°',-22.5,q.tp,.05],['σ₁','MPa',157.80,s.s1,.01],['σ₂','MPa',70.77,s.s2,.01]]});
+ let n=0,p=0;window._vg=C.map(c=>c.go);
+ const html=C.map((c,ci)=>{let cp=0;const rows=c.rows.map(x=>{const e=x[3]-x[2],ok=Math.abs(e)<=x[4];n++;if(ok){p++;cp++}
+  return `<tr><td>${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td><td>${f(x[3])}</td><td>${(e>=0?'+':'')+f(e,4)}</td><td><span class="${ok?'pass':'fail'}">${ok?'PASS':'FAIL'}</span></td></tr>`}).join('');
+  return `<div class="card"><div class="vh"><div><span class="tg ${c.k=='rosette'?'rr':''}">${c.k.toUpperCase()}</span><b>${c.t}</b></div><button onclick="_vg[${ci}]()">Load in app →</button></div>
+  <div class="chips">${c.inp.map(i=>'<span>'+i+'</span>').join('')}</div>
+  <details><summary>Hand calculation (${c.steps.length} steps)</summary><ol>${c.steps.map(t=>'<li>'+t+'</li>').join('')}</ol></details>
+  <table class="vt"><tr><th>Quantity</th><th>Unit</th><th>Hand calc</th><th>App</th><th>Error</th><th>Result</th></tr>${rows}</table><div class="sm">${cp}/${c.rows.length} checks passed</div></div>`}).join('');
+ $('vsum').innerHTML=`<div class="vb ${p==n?'ok2':'bad2'}"><b>${p}/${n}</b><div><div>${p==n?'All checks passed':'Some checks failed'}</div><div class="sm">${C.length} cases · 2 stress · 2 rosette</div></div><div class="vbar"><i style="width:${100*p/n}%"></i></div></div>`;
+ $('vout').innerHTML=html}
+function tab(t){document.querySelector('nav button[data-t="'+t+'"]').click()}
+runS();runR();validate();
+</script>
+<footer>Dedan Kimathi University of Technology · Experimental Stress Analysis</footer></div></body></html>
